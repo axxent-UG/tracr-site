@@ -3,16 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tracr – Sieh, was deine Apps heimlich teilen</title>
-<meta name="description" content="Tracr zeigt dir, welche Tracker, Werbenetzwerke und KI-Dienste deine Android-Apps im Hintergrund kontaktieren, und blockiert sie auf Wunsch. Mit DNS-Filter auf dem Gerät.">
-<meta property="og:title" content="Tracr – Sieh, was deine Apps heimlich teilen">
-<meta property="og:description" content="Tracker, Werbung und KI-Dienste in deinen Apps erkennen und blockieren.">
+<title>Tracr – See what your apps share</title>
+<meta name="description" content="Tracr shows which trackers, ad networks and AI services your Android apps contact in the background, and blocks them on request. DNS filter on your device.">
+<meta property="og:title" content="Tracr – See what your apps share">
+<meta property="og:description" content="Detect and block trackers, ads and AI services in your apps.">
 <meta name="theme-color" content="#0B1120">
 <style>
   :root{
     --bg:#0B1120; --surface:#121A30; --card:#161F3A; --line:#262F4F;
     --violet:#7C5CFF; --cyan:#22D3EE; --text:#F1F5FF; --muted:#A9B6D3; --dim:#7F8CAD;
-    --red:#FF6B6B; --amber:#F5B453; --green:#4ADE80;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -20,9 +19,13 @@
   a{color:inherit}
   .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
   header{position:sticky;top:0;z-index:10;background:rgba(11,17,32,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
   .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.18em;text-decoration:none}
+  .nav-links{display:flex;align-items:center}
   .nav a.link{color:var(--muted);text-decoration:none;font-size:15px;margin-left:22px}
+  .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-left:18px}
+  .lang button{background:transparent;color:var(--muted);border:0;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;letter-spacing:.06em}
+  .lang button.on{background:var(--violet);color:#fff}
   .btn{display:inline-block;background:linear-gradient(135deg,var(--violet),#5B8CFF);color:#fff;font-weight:700;text-decoration:none;padding:14px 26px;border-radius:14px;box-shadow:0 10px 30px -10px rgba(124,92,255,.7);transition:transform .15s}
   .btn:hover{transform:translateY(-2px)}
   .btn.ghost{background:transparent;box-shadow:none;border:1px solid var(--line);color:var(--text)}
@@ -46,9 +49,10 @@
   .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
   .ico{width:44px;height:44px;border-radius:12px;background:rgba(124,92,255,.15);display:grid;place-items:center;margin-bottom:16px;color:var(--violet);font-weight:800}
-  .steps{counter-reset:s}
   .step{display:flex;gap:18px;align-items:flex-start;margin-top:26px}
   .step .n{flex:0 0 44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--cyan));display:grid;place-items:center;font-weight:800;color:#0B1120}
+  .shots{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:44px}
+  .shots img{width:100%;border-radius:22px;border:1px solid var(--line)}
   .pricing{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px;max-width:820px}
   .plan{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px;position:relative}
   .plan.best{border:2px solid var(--violet);box-shadow:0 20px 60px -20px rgba(124,92,255,.6)}
@@ -68,7 +72,7 @@
   footer a{color:var(--muted)}
   @media (max-width:860px){
     .hero-grid{grid-template-columns:1fr;gap:40px}
-    .grid3,.stats,.pricing{grid-template-columns:1fr}
+    .grid3,.stats,.pricing,.shots{grid-template-columns:1fr}
     .nav a.link{display:none}
     section{padding:64px 0}
   }
@@ -78,7 +82,7 @@
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="Tracr Startseite">
+    <a class="brand" href="#top" aria-label="Tracr">
       <svg width="30" height="30" viewBox="0 0 512 512" aria-hidden="true">
         <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B6CFF"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs>
         <path d="M256 96 L396 146 V258 C396 340 336 392 256 420 C176 392 116 340 116 258 V146 Z" fill="none" stroke="url(#g)" stroke-width="22" stroke-linejoin="round"/>
@@ -87,12 +91,18 @@
       </svg>
       TRACR
     </a>
-    <nav>
-      <a class="link" href="#so-funktionierts">So funktioniert’s</a>
-      <a class="link" href="#preise">Preise</a>
-      <a class="link" href="#fragen">Fragen</a>
-    </nav>
-    <a class="btn" href="https://play.google.com/store/apps/details?id=com.axxent.tracr" style="padding:10px 18px;font-size:15px">Kostenlos laden</a>
+    <div class="nav-links">
+      <nav>
+        <a class="link" href="#so-funktionierts" data-i18n="nav_how">So funktioniert’s</a>
+        <a class="link" href="#preise" data-i18n="nav_pricing">Preise</a>
+        <a class="link" href="#fragen" data-i18n="nav_faq">Fragen</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="de" class="on">DE</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.axxent.tracr" style="padding:10px 18px;font-size:15px" data-i18n="nav_cta">Kostenlos laden</a>
   </div>
 </header>
 
@@ -100,115 +110,115 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow">Datenschutz für Android</span>
-        <h1>Sieh, was deine Apps <span class="grad">heimlich teilen.</span></h1>
-        <p class="lead" style="margin-top:22px">Tracr zeigt dir, welche Tracker, Werbenetzwerke und KI-Dienste deine Apps im Hintergrund kontaktieren. Und du entscheidest, was blockiert wird. Mit klarer Übersicht und einfachen Entscheidungen.</p>
+        <span class="eyebrow" data-i18n="hero_eyebrow">Datenschutz für Android</span>
+        <h1 data-i18n-html="hero_title">Sieh, was deine Apps <span class="grad">heimlich teilen.</span></h1>
+        <p class="lead" style="margin-top:22px" data-i18n="hero_lead">Tracr zeigt dir, welche Tracker, Werbenetzwerke und KI-Dienste deine Apps im Hintergrund kontaktieren. Und du entscheidest, was blockiert wird. Mit klarer Übersicht und einfachen Entscheidungen.</p>
         <div class="cta-row">
-          <a class="btn" href="https://play.google.com/store/apps/details?id=com.axxent.tracr">Jetzt bei Google Play laden</a>
-          <a class="btn ghost" href="#so-funktionierts">So funktioniert’s</a>
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.axxent.tracr" data-i18n="hero_cta">Jetzt bei Google Play laden</a>
+          <a class="btn ghost" href="#so-funktionierts" data-i18n="hero_cta2">So funktioniert’s</a>
         </div>
-        <p class="small">Grundfunktionen kostenlos. Premium ab 2,99 € im Monat.</p>
+        <p class="small" data-i18n="hero_note">Grundfunktionen kostenlos. Premium ab 2,99 € im Monat.</p>
       </div>
       <div class="phone">
-        <img src="screenshots/01-dashboard.png" alt="Tracr Dashboard mit Übersicht kritischer und auffälliger Apps" loading="eager">
+        <img src="screenshots/01-dashboard.png" alt="Tracr" data-i18n-alt="alt_dashboard" loading="eager">
       </div>
     </div>
   </section>
 
   <section class="pain">
     <div class="wrap">
-      <span class="eyebrow">Das Problem</span>
-      <h2>Deine Apps reden ständig mit Fremden.</h2>
-      <p class="lead">Einkaufs-, Fitness- und Wetter-Apps senden Suchverläufe, Standortdaten und Nutzungsmuster an Werbenetzwerke und KI-Dienste. Meist merkt man nichts davon. Tracr macht das sichtbar.</p>
+      <span class="eyebrow" data-i18n="pain_eyebrow">Das Problem</span>
+      <h2 data-i18n="pain_title">Deine Apps reden ständig mit Fremden.</h2>
+      <p class="lead" data-i18n="pain_lead">Einkaufs-, Fitness- und Wetter-Apps senden Suchverläufe, Standortdaten und Nutzungsmuster an Werbenetzwerke und KI-Dienste. Meist merkt man nichts davon. Tracr macht das sichtbar.</p>
       <div class="stats">
-        <div class="stat"><b>Im Hintergrund</b><span class="small">Viele Verbindungen laufen, ohne dass du sie siehst.</span></div>
-        <div class="stat"><b>Klar erklärt</b><span class="small">Jede auffällige App bekommt eine verständliche Einordnung.</span></div>
-        <div class="stat"><b>Du entscheidest</b><span class="small">Blockieren oder ignorieren. Mit einem Fingertipp.</span></div>
+        <div class="stat"><b data-i18n="stat1_t">Im Hintergrund</b><span class="small" data-i18n="stat1_d">Viele Verbindungen laufen, ohne dass du sie siehst.</span></div>
+        <div class="stat"><b data-i18n="stat2_t">Klar erklärt</b><span class="small" data-i18n="stat2_d">Jede auffällige App bekommt eine verständliche Einordnung.</span></div>
+        <div class="stat"><b data-i18n="stat3_t">Du entscheidest</b><span class="small" data-i18n="stat3_d">Blockieren oder ignorieren. Mit einem Fingertipp.</span></div>
       </div>
     </div>
   </section>
 
   <section id="so-funktionierts">
     <div class="wrap">
-      <span class="eyebrow">So funktioniert’s</span>
-      <h2>In drei Schritten zu mehr Übersicht.</h2>
-      <div class="steps">
-        <div class="step"><div class="n">1</div><div><h3>Apps auswählen</h3><p class="lead" style="font-size:17px">Wähle die Apps, die du überwachen willst. Tracr schlägt dir die auffälligsten vor.</p></div></div>
-        <div class="step"><div class="n">2</div><div><h3>Verbindungen prüfen</h3><p class="lead" style="font-size:17px">Tracr erkennt bekannte Tracker-, Werbe- und KI-Domains und ordnet sie für dich ein.</p></div></div>
-        <div class="step"><div class="n">3</div><div><h3>Blockieren oder ignorieren</h3><p class="lead" style="font-size:17px">Blockiere, was du nicht willst, und behalte den Überblick über alles Weitere.</p></div></div>
+      <span class="eyebrow" data-i18n="how_eyebrow">So funktioniert’s</span>
+      <h2 data-i18n="how_title">In drei Schritten zu mehr Übersicht.</h2>
+      <div>
+        <div class="step"><div class="n">1</div><div><h3 data-i18n="s1_t">Apps auswählen</h3><p class="lead" style="font-size:17px" data-i18n="s1_d">Wähle die Apps, die du überwachen willst. Tracr schlägt dir die auffälligsten vor.</p></div></div>
+        <div class="step"><div class="n">2</div><div><h3 data-i18n="s2_t">Verbindungen prüfen</h3><p class="lead" style="font-size:17px" data-i18n="s2_d">Tracr erkennt bekannte Tracker-, Werbe- und KI-Domains und ordnet sie für dich ein.</p></div></div>
+        <div class="step"><div class="n">3</div><div><h3 data-i18n="s3_t">Blockieren oder ignorieren</h3><p class="lead" style="font-size:17px" data-i18n="s3_d">Blockiere, was du nicht willst, und behalte den Überblick über alles Weitere.</p></div></div>
       </div>
-      <div style="margin-top:44px;display:grid;grid-template-columns:repeat(2,1fr);gap:18px">
-        <img src="screenshots/02-app-detail.png" alt="Detailansicht einer App mit Erklärung und Blockieren-Option" style="width:100%;border-radius:22px;border:1px solid var(--line)" loading="lazy">
-        <img src="screenshots/03-monitored-apps.png" alt="Liste der überwachten Apps mit Risikostufen" style="width:100%;border-radius:22px;border:1px solid var(--line)" loading="lazy">
+      <div class="shots">
+        <img src="screenshots/02-app-detail.png" alt="" data-i18n-alt="alt_detail" loading="lazy">
+        <img src="screenshots/03-monitored-apps.png" alt="" data-i18n-alt="alt_list" loading="lazy">
       </div>
     </div>
   </section>
 
   <section style="padding-top:40px">
     <div class="wrap">
-      <span class="eyebrow">Funktionen</span>
-      <h2>Alles, was du für mehr Privatsphäre brauchst.</h2>
+      <span class="eyebrow" data-i18n="feat_eyebrow">Funktionen</span>
+      <h2 data-i18n="feat_title">Alles, was du für mehr Privatsphäre brauchst.</h2>
       <div class="grid3">
-        <div class="card"><div class="ico">◎</div><h3>Tracker &amp; Werbung blocken</h3><p class="small">Ein lokaler DNS-Filter stoppt bekannte Tracker- und Werbedomains, bevor sie dein Gerät erreichen. Premium umfasst über 50.000 Domains.</p></div>
-        <div class="card"><div class="ico">✦</div><h3>KI-Dienste erkennen</h3><p class="small">Siehst du, wenn Apps Eingaben oder Nutzungsdaten an KI-Dienste senden? Tracr zeigt es dir klar und verständlich.</p></div>
-        <div class="card"><div class="ico">%</div><h3>Datenschutz-Score</h3><p class="small">Ein Wert pro App und insgesamt. So erkennst du auf einen Blick, wo es hakt.</p></div>
-        <div class="card"><div class="ico">!</div><h3>Phishing &amp; Malware</h3><p class="small">Warnungen vor bekannten Phishing- und Malware-Domains, bevor etwas passiert.</p></div>
-        <div class="card"><div class="ico">@</div><h3>Datenleck-Check</h3><p class="small">Prüfe, ob deine E-Mail-Adresse in bekannten Datenlecks aufgetaucht ist (Have I Been Pwned).</p></div>
-        <div class="card"><div class="ico">☾</div><h3>Ruhezeiten</h3><p class="small">Nachts keine Meldungen. Tracr meldet sich nur, wenn es wirklich zählt.</p></div>
+        <div class="card"><div class="ico">◎</div><h3 data-i18n="f1_t">Tracker &amp; Werbung blocken</h3><p class="small" data-i18n="f1_d">Ein lokaler DNS-Filter stoppt bekannte Tracker- und Werbedomains, bevor sie dein Gerät erreichen. Premium umfasst über 50.000 Domains.</p></div>
+        <div class="card"><div class="ico">✦</div><h3 data-i18n="f2_t">KI-Dienste erkennen</h3><p class="small" data-i18n="f2_d">Siehst du, wenn Apps Eingaben oder Nutzungsdaten an KI-Dienste senden? Tracr zeigt es dir klar und verständlich.</p></div>
+        <div class="card"><div class="ico">%</div><h3 data-i18n="f3_t">Datenschutz-Score</h3><p class="small" data-i18n="f3_d">Ein Wert pro App und insgesamt. So erkennst du auf einen Blick, wo es hakt.</p></div>
+        <div class="card"><div class="ico">!</div><h3 data-i18n="f4_t">Phishing &amp; Malware</h3><p class="small" data-i18n="f4_d">Warnungen vor bekannten Phishing- und Malware-Domains, bevor etwas passiert.</p></div>
+        <div class="card"><div class="ico">@</div><h3 data-i18n="f5_t">Datenleck-Check</h3><p class="small" data-i18n="f5_d">Prüfe, ob deine E-Mail-Adresse in bekannten Datenlecks aufgetaucht ist (Have I Been Pwned).</p></div>
+        <div class="card"><div class="ico">☾</div><h3 data-i18n="f6_t">Ruhezeiten</h3><p class="small" data-i18n="f6_d">Nachts keine Meldungen. Tracr meldet sich nur, wenn es wirklich zählt.</p></div>
       </div>
     </div>
   </section>
 
   <section id="preise" style="padding-top:40px">
     <div class="wrap">
-      <span class="eyebrow">Preise</span>
-      <h2>Starte kostenlos. Upgrade, wenn du mehr willst.</h2>
-      <p class="lead">Die Überwachung ist unbegrenzt. Premium schaltet den Tracker- und Werbeblocker, Detail-Analysen und Reports frei.</p>
+      <span class="eyebrow" data-i18n="price_eyebrow">Preise</span>
+      <h2 data-i18n="price_title">Starte kostenlos. Upgrade, wenn du mehr willst.</h2>
+      <p class="lead" data-i18n="price_lead">Die Überwachung ist unbegrenzt. Premium schaltet den Tracker- und Werbeblocker, Detail-Analysen und Reports frei.</p>
       <div class="pricing">
         <div class="plan best">
-          <span class="badge">AM BELIEBTESTEN</span>
-          <h3>Jahresabo</h3>
-          <div class="price">24,99 € <small>/ Jahr</small></div>
-          <div class="save">Entspricht 2,08 € pro Monat. 30 % günstiger als monatlich.</div>
+          <span class="badge" data-i18n="price_badge">AM BELIEBTESTEN</span>
+          <h3 data-i18n="plan_y">Jahresabo</h3>
+          <div class="price">24,99 € <small data-i18n="per_year">/ Jahr</small></div>
+          <div class="save" data-i18n="plan_y_save">Entspricht 2,08 € pro Monat. 30 % günstiger als monatlich.</div>
           <ul>
-            <li>Tracker- &amp; Werbeblocker mit über 50.000 Domains</li>
-            <li>Zeitverlauf-Analysen</li>
-            <li>Monatliche Sicherheitsreports per E-Mail</li>
-            <li>Erweiterte Alert-Einstellungen</li>
+            <li data-i18n="y1">Tracker- &amp; Werbeblocker mit über 50.000 Domains</li>
+            <li data-i18n="y2">Zeitverlauf-Analysen</li>
+            <li data-i18n="y3">Monatliche Sicherheitsreports per E-Mail</li>
+            <li data-i18n="y4">Erweiterte Alert-Einstellungen</li>
           </ul>
-          <a class="btn" href="https://play.google.com/store/apps/details?id=com.axxent.tracr" style="display:block;text-align:center">Jahresabo starten</a>
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.axxent.tracr" style="display:block;text-align:center" data-i18n="plan_y_cta">Jahresabo starten</a>
         </div>
         <div class="plan">
-          <h3>Monatsabo</h3>
-          <div class="price">2,99 € <small>/ Monat</small></div>
-          <div class="small">Jederzeit kündbar.</div>
+          <h3 data-i18n="plan_m">Monatsabo</h3>
+          <div class="price">2,99 € <small data-i18n="per_month">/ Monat</small></div>
+          <div class="small" data-i18n="plan_m_note">Jederzeit kündbar.</div>
           <ul>
-            <li>Alle Premium-Funktionen</li>
-            <li>Monatlich kündbar</li>
+            <li data-i18n="m1">Alle Premium-Funktionen</li>
+            <li data-i18n="m2">Monatlich kündbar</li>
           </ul>
-          <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.axxent.tracr" style="display:block;text-align:center">Monatsabo starten</a>
+          <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.axxent.tracr" style="display:block;text-align:center" data-i18n="plan_m_cta">Monatsabo starten</a>
         </div>
       </div>
-      <p class="small" style="margin-top:22px">Abos werden über Google Play abgerechnet und verlängern sich automatisch, bis du sie kündigst.</p>
+      <p class="small" style="margin-top:22px" data-i18n="price_note">Abos werden über Google Play abgerechnet und verlängern sich automatisch, bis du sie kündigst.</p>
     </div>
   </section>
 
   <section id="fragen" style="padding-top:40px">
     <div class="wrap" style="max-width:820px">
-      <span class="eyebrow">Fragen</span>
-      <h2>Was du wissen solltest.</h2>
-      <details><summary>Ist Tracr ein VPN?</summary><p>Tracr nutzt einen VPN-Dienst, der ausschließlich DNS-Anfragen filtert. So werden bekannte Tracker- und Werbedomains blockiert.</p></details>
-      <details><summary>Wird meine Anonymität garantiert?</summary><p>Nein. Tracr senkt die Menge an Tracking deutlich, garantiert aber keine vollständige Anonymität im Netz. Die Liste bekannter Domains ist nie vollständig.</p></details>
-      <details><summary>Wie steht es um meine Daten?</summary><p>Details stehen in unserer <a href="PRIVACY.md">Datenschutzerklärung</a>.</p></details>
-      <details><summary>Funktioniert Tracr auf allen Android-Geräten?</summary><p>Tracr benötigt Android 8.0 oder neuer.</p></details>
+      <span class="eyebrow" data-i18n="faq_eyebrow">Fragen</span>
+      <h2 data-i18n="faq_title">Was du wissen solltest.</h2>
+      <details><summary data-i18n="q1">Ist Tracr ein VPN?</summary><p data-i18n="a1">Tracr nutzt einen VPN-Dienst, der ausschließlich DNS-Anfragen filtert. So werden bekannte Tracker- und Werbedomains blockiert.</p></details>
+      <details><summary data-i18n="q2">Wird meine Anonymität garantiert?</summary><p data-i18n="a2">Nein. Tracr senkt die Menge an Tracking deutlich, garantiert aber keine vollständige Anonymität im Netz. Die Liste bekannter Domains ist nie vollständig.</p></details>
+      <details><summary data-i18n="q3">Wie steht es um meine Daten?</summary><p><span data-i18n="a3">Details stehen in unserer</span> <a href="PRIVACY.md" data-i18n="a3_link">Datenschutzerklärung</a>.</p></details>
+      <details><summary data-i18n="q4">Funktioniert Tracr auf allen Android-Geräten?</summary><p data-i18n="a4">Tracr benötigt Android 8.0 oder neuer.</p></details>
     </div>
   </section>
 
   <section class="final">
     <div class="wrap">
-      <h2>Schluss mit dem Rätselraten.</h2>
-      <p class="lead" style="margin:0 auto 30px">Lade Tracr kostenlos und sieh in wenigen Minuten, was deine Apps wirklich tun.</p>
-      <a class="btn" href="https://play.google.com/store/apps/details?id=com.axxent.tracr">Kostenlos bei Google Play laden</a>
+      <h2 data-i18n="final_title">Schluss mit dem Rätselraten.</h2>
+      <p class="lead" style="margin:0 auto 30px" data-i18n="final_lead">Lade Tracr kostenlos und sieh in wenigen Minuten, was deine Apps wirklich tun.</p>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.axxent.tracr" data-i18n="final_cta">Kostenlos bei Google Play laden</a>
     </div>
   </section>
 </main>
@@ -216,13 +226,132 @@
 <footer>
   <div class="wrap row">
     <div>
-      <strong style="color:var(--text)">Tracr</strong> · ein Produkt der axxent UG (haftungsbeschränkt)<br>
-      <span>[Adresse ergänzen] · Geschäftsführer: Alexander von Wasielewski</span>
+      <strong style="color:var(--text)">Tracr</strong> · <span data-i18n="foot_product">ein Produkt der axxent UG (haftungsbeschränkt)</span><br>
+      <span data-i18n="foot_addr">[Adresse ergänzen] · Geschäftsführer: Alexander von Wasielewski</span>
     </div>
     <div>
-      <a href="IMPRESSUM.md">Impressum</a> · <a href="PRIVACY.md">Datenschutz</a> · <a href="mailto:info@axxent.io">Kontakt</a>
+      <a href="IMPRESSUM.md" data-i18n="foot_imprint">Impressum</a> · <a href="PRIVACY.md" data-i18n="foot_privacy">Datenschutz</a> · <a href="mailto:info@axxent.io" data-i18n="foot_contact">Kontakt</a>
     </div>
   </div>
 </footer>
+
+<script>
+(function(){
+  var T = {
+    de: {
+      nav_how:"So funktioniert’s", nav_pricing:"Preise", nav_faq:"Fragen", nav_cta:"Kostenlos laden",
+      hero_eyebrow:"Datenschutz für Android",
+      hero_title:'Sieh, was deine Apps <span class="grad">heimlich teilen.</span>',
+      hero_lead:"Tracr zeigt dir, welche Tracker, Werbenetzwerke und KI-Dienste deine Apps im Hintergrund kontaktieren. Und du entscheidest, was blockiert wird. Mit klarer Übersicht und einfachen Entscheidungen.",
+      hero_cta:"Jetzt bei Google Play laden", hero_cta2:"So funktioniert’s",
+      hero_note:"Grundfunktionen kostenlos. Premium ab 2,99 € im Monat.",
+      alt_dashboard:"Tracr Dashboard mit Übersicht kritischer und auffälliger Apps",
+      pain_eyebrow:"Das Problem", pain_title:"Deine Apps reden ständig mit Fremden.",
+      pain_lead:"Einkaufs-, Fitness- und Wetter-Apps senden Suchverläufe, Standortdaten und Nutzungsmuster an Werbenetzwerke und KI-Dienste. Meist merkt man nichts davon. Tracr macht das sichtbar.",
+      stat1_t:"Im Hintergrund", stat1_d:"Viele Verbindungen laufen, ohne dass du sie siehst.",
+      stat2_t:"Klar erklärt", stat2_d:"Jede auffällige App bekommt eine verständliche Einordnung.",
+      stat3_t:"Du entscheidest", stat3_d:"Blockieren oder ignorieren. Mit einem Fingertipp.",
+      how_eyebrow:"So funktioniert’s", how_title:"In drei Schritten zu mehr Übersicht.",
+      s1_t:"Apps auswählen", s1_d:"Wähle die Apps, die du überwachen willst. Tracr schlägt dir die auffälligsten vor.",
+      s2_t:"Verbindungen prüfen", s2_d:"Tracr erkennt bekannte Tracker-, Werbe- und KI-Domains und ordnet sie für dich ein.",
+      s3_t:"Blockieren oder ignorieren", s3_d:"Blockiere, was du nicht willst, und behalte den Überblick über alles Weitere.",
+      alt_detail:"Detailansicht einer App mit Erklärung und Blockieren-Option", alt_list:"Liste der überwachten Apps mit Risikostufen",
+      feat_eyebrow:"Funktionen", feat_title:"Alles, was du für mehr Privatsphäre brauchst.",
+      f1_t:"Tracker & Werbung blocken", f1_d:"Ein lokaler DNS-Filter stoppt bekannte Tracker- und Werbedomains, bevor sie dein Gerät erreichen. Premium umfasst über 50.000 Domains.",
+      f2_t:"KI-Dienste erkennen", f2_d:"Siehst du, wenn Apps Eingaben oder Nutzungsdaten an KI-Dienste senden? Tracr zeigt es dir klar und verständlich.",
+      f3_t:"Datenschutz-Score", f3_d:"Ein Wert pro App und insgesamt. So erkennst du auf einen Blick, wo es hakt.",
+      f4_t:"Phishing & Malware", f4_d:"Warnungen vor bekannten Phishing- und Malware-Domains, bevor etwas passiert.",
+      f5_t:"Datenleck-Check", f5_d:"Prüfe, ob deine E-Mail-Adresse in bekannten Datenlecks aufgetaucht ist (Have I Been Pwned).",
+      f6_t:"Ruhezeiten", f6_d:"Nachts keine Meldungen. Tracr meldet sich nur, wenn es wirklich zählt.",
+      price_eyebrow:"Preise", price_title:"Starte kostenlos. Upgrade, wenn du mehr willst.",
+      price_lead:"Die Überwachung ist unbegrenzt. Premium schaltet den Tracker- und Werbeblocker, Detail-Analysen und Reports frei.",
+      price_badge:"AM BELIEBTESTEN", plan_y:"Jahresabo", per_year:"/ Jahr",
+      plan_y_save:"Entspricht 2,08 € pro Monat. 30 % günstiger als monatlich.",
+      y1:"Tracker- & Werbeblocker mit über 50.000 Domains", y2:"Zeitverlauf-Analysen", y3:"Monatliche Sicherheitsreports per E-Mail", y4:"Erweiterte Alert-Einstellungen",
+      plan_y_cta:"Jahresabo starten", plan_m:"Monatsabo", per_month:"/ Monat", plan_m_note:"Jederzeit kündbar.",
+      m1:"Alle Premium-Funktionen", m2:"Monatlich kündbar", plan_m_cta:"Monatsabo starten",
+      price_note:"Abos werden über Google Play abgerechnet und verlängern sich automatisch, bis du sie kündigst.",
+      faq_eyebrow:"Fragen", faq_title:"Was du wissen solltest.",
+      q1:"Ist Tracr ein VPN?", a1:"Tracr nutzt einen VPN-Dienst, der ausschließlich DNS-Anfragen filtert. So werden bekannte Tracker- und Werbedomains blockiert.",
+      q2:"Wird meine Anonymität garantiert?", a2:"Nein. Tracr senkt die Menge an Tracking deutlich, garantiert aber keine vollständige Anonymität im Netz. Die Liste bekannter Domains ist nie vollständig.",
+      q3:"Wie steht es um meine Daten?", a3:"Details stehen in unserer", a3_link:"Datenschutzerklärung",
+      q4:"Funktioniert Tracr auf allen Android-Geräten?", a4:"Tracr benötigt Android 8.0 oder neuer.",
+      final_title:"Schluss mit dem Rätselraten.", final_lead:"Lade Tracr kostenlos und sieh in wenigen Minuten, was deine Apps wirklich tun.", final_cta:"Kostenlos bei Google Play laden",
+      foot_product:"ein Produkt der axxent UG (haftungsbeschränkt)", foot_addr:"[Adresse ergänzen] · Geschäftsführer: Alexander von Wasielewski",
+      foot_imprint:"Impressum", foot_privacy:"Datenschutz", foot_contact:"Kontakt"
+    },
+    en: {
+      nav_how:"How it works", nav_pricing:"Pricing", nav_faq:"FAQ", nav_cta:"Get it free",
+      hero_eyebrow:"Privacy for Android",
+      hero_title:'See what your apps <span class="grad">quietly share.</span>',
+      hero_lead:"Tracr shows you which trackers, ad networks and AI services your apps contact in the background. You decide what gets blocked. Clear overview, simple decisions.",
+      hero_cta:"Get it on Google Play", hero_cta2:"How it works",
+      hero_note:"Core features free. Premium from €2.99 per month.",
+      alt_dashboard:"Tracr dashboard with an overview of critical and suspicious apps",
+      pain_eyebrow:"The problem", pain_title:"Your apps are constantly talking to strangers.",
+      pain_lead:"Shopping, fitness and weather apps send search history, location data and usage patterns to ad networks and AI services. Usually you never notice. Tracr makes it visible.",
+      stat1_t:"In the background", stat1_d:"Many connections run without you ever seeing them.",
+      stat2_t:"Clearly explained", stat2_d:"Every suspicious app gets a plain-language assessment.",
+      stat3_t:"You decide", stat3_d:"Block or ignore. One tap.",
+      how_eyebrow:"How it works", how_title:"Three steps to more control.",
+      s1_t:"Pick your apps", s1_d:"Choose the apps you want to monitor. Tracr suggests the most suspicious ones.",
+      s2_t:"Check connections", s2_d:"Tracr recognises known tracker, ad and AI domains and explains them for you.",
+      s3_t:"Block or ignore", s3_d:"Block what you don't want and keep an overview of everything else.",
+      alt_detail:"App detail view with explanation and block option", alt_list:"List of monitored apps with risk levels",
+      feat_eyebrow:"Features", feat_title:"Everything you need for more privacy.",
+      f1_t:"Block trackers & ads", f1_d:"A local DNS filter stops known tracker and ad domains before they reach your device. Premium covers over 50,000 domains.",
+      f2_t:"Detect AI services", f2_d:"Can you see when apps send inputs or usage data to AI services? Tracr shows it clearly.",
+      f3_t:"Privacy score", f3_d:"One score per app and overall. See at a glance where things go wrong.",
+      f4_t:"Phishing & malware", f4_d:"Warnings about known phishing and malware domains before anything happens.",
+      f5_t:"Data breach check", f5_d:"Check whether your email address appeared in known data breaches (Have I Been Pwned).",
+      f6_t:"Quiet hours", f6_d:"No notifications at night. Tracr only speaks up when it matters.",
+      price_eyebrow:"Pricing", price_title:"Start free. Upgrade when you want more.",
+      price_lead:"Monitoring is unlimited. Premium unlocks the tracker and ad blocker, detailed analysis and reports.",
+      price_badge:"MOST POPULAR", plan_y:"Yearly", per_year:"/ year",
+      plan_y_save:"Equals €2.08 per month. 30% cheaper than monthly.",
+      y1:"Tracker & ad blocker with over 50,000 domains", y2:"Timeline analysis", y3:"Monthly security reports by email", y4:"Advanced alert settings",
+      plan_y_cta:"Start yearly plan", plan_m:"Monthly", per_month:"/ month", plan_m_note:"Cancel anytime.",
+      m1:"All Premium features", m2:"Cancel monthly", plan_m_cta:"Start monthly plan",
+      price_note:"Subscriptions are billed through Google Play and renew automatically until you cancel.",
+      faq_eyebrow:"FAQ", faq_title:"What you should know.",
+      q1:"Is Tracr a VPN?", a1:"Tracr uses a VPN service that only filters DNS requests. This is how known tracker and ad domains are blocked.",
+      q2:"Is my anonymity guaranteed?", a2:"No. Tracr significantly reduces tracking, but it cannot guarantee full anonymity online. The list of known domains is never complete.",
+      q3:"What about my data?", a3:"Details are in our", a3_link:"privacy policy",
+      q4:"Does Tracr work on all Android devices?", a4:"Tracr requires Android 8.0 or newer.",
+      final_title:"Stop guessing.", final_lead:"Get Tracr for free and see within minutes what your apps really do.", final_cta:"Get it free on Google Play",
+      foot_product:"a product of axxent UG (haftungsbeschränkt, German limited liability company)", foot_addr:"[Add address] · Managing director: Alexander von Wasielewski",
+      foot_imprint:"Legal notice", foot_privacy:"Privacy", foot_contact:"Contact"
+    }
+  };
+  function apply(lang){
+    var d = T[lang] || T.de;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k = el.getAttribute('data-i18n'); if (d[k] !== undefined) el.textContent = d[k];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+      var k = el.getAttribute('data-i18n-html'); if (d[k] !== undefined) el.innerHTML = d[k];
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function(el){
+      var k = el.getAttribute('data-i18n-alt'); if (d[k] !== undefined) el.setAttribute('alt', d[k]);
+    });
+    document.querySelectorAll('.lang button').forEach(function(b){
+      b.classList.toggle('on', b.getAttribute('data-lang') === lang);
+    });
+    document.title = lang === 'en' ? 'Tracr – See what your apps share' : 'Tracr – Sieh, was deine Apps teilen';
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('tracr-lang'); } catch(e) {}
+  var initial = saved || ((navigator.language || 'de').indexOf('de') === 0 ? 'de' : 'en');
+  apply(initial);
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var l = b.getAttribute('data-lang');
+      try { localStorage.setItem('tracr-lang', l); } catch(e) {}
+      apply(l);
+    });
+  });
+})();
+</script>
 </body>
 </html>
