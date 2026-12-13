@@ -1,0 +1,50 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Datenschutz – Tracr</title><style>
+body{background:#0B1120;color:#F1F5FF;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:48px 20px}
+a{color:#22D3EE}
+h1{font-size:34px;letter-spacing:-.01em;margin:0 0 20px}
+h2{font-size:20px;margin:30px 0 8px;color:#F1F5FF}
+p,li{color:#A9B6D3}
+table{width:100%;border-collapse:collapse;margin:14px 0}
+td,th{border-bottom:1px solid #262F4F;padding:8px;text-align:left;vertical-align:top;color:#A9B6D3;font-size:15px}
+th{color:#F1F5FF}
+code{background:#161F3A;padding:1px 5px;border-radius:5px;color:#F1F5FF}
+.back{display:inline-block;margin-bottom:24px}
+</style></head><body><div class="wrap"><a class="back" href="index.html">← Tracr</a>
+<h1>Datenschutzerklärung</h1>
+<p>Stand: 3. Juni 2026. Verantwortlich: axxent UG (haftungsbeschränkt), Stephaniweg 5, 82335 Berg, info@axxent.io.</p>
+<h2>Datenschutz beim KI-Assistenten</h2>
+<p>Wenn du auf eine Domain oder einen Alert tippst, sendet die App folgende Daten an den TRACR Cloudflare Worker:</p>
+<table>
+<tr><th>Feld</th><th>Beispiel</th><th>Zweck</th></tr>
+<tr><td><code>domain</code></td><td><code>api.example.com</code></td><td>Worum geht es?</td></tr>
+<tr><td><code>packageName</code></td><td><code>com.instagram.android</code></td><td>Welche App hat angefragt?</td></tr>
+<tr><td><code>frequency</code></td><td><code>15</code></td><td>Wie oft in 24h?</td></tr>
+<tr><td><code>isFirstContact</code></td><td><code>true</code></td><td>Erste Verbindung dieser App zu dieser Domain?</td></tr>
+<tr><td><code>riskLevel</code></td><td><code>YELLOW</code></td><td>Vorläufige lokale Risikobewertung</td></tr>
+<tr><td><code>isBlocked</code></td><td><code>false</code></td><td>Wurde die Domain blockiert?</td></tr>
+<tr><td><code>blocklistSource</code></td><td><code>"Steven Black"</code></td><td>Quelle der Blockliste (wenn relevant)</td></tr>
+<tr><td><code>heuristicFlags</code></td><td><code>["lookalike_brand"]</code></td><td>Lokale Heuristik-Signale</td></tr>
+<tr><td><code>deviceHash</code></td><td><code>"a3f8b2c1..."</code></td><td>SHA-256-Hash der Android-ID (ersten 8 Bytes)</td></tr>
+</table>
+<h2>Was nicht gesendet wird</h2>
+<ul>
+<li>Deine IP-Adresse wird vom Worker nicht gespeichert oder weitergegeben (der Worker sieht sie technisch).</li>
+<li>Name, E-Mail oder Benutzerkonto.</li>
+<li>Inhalte von Netzwerkpaketen. Tracr sieht nur DNS-Anfragen, keine Inhalte.</li>
+<li>Standortdaten.</li>
+<li>Eine persistente Nutzer-ID.</li>
+<li>Welche anderen Apps du installiert hast (nur die anfragende App).</li>
+<li>Verlaufsdaten anderer Domains außer der gerade angefragten.</li>
+</ul>
+<h2>Device-Hash</h2>
+<p>Der <code>deviceHash</code> ist ein einseitiger SHA-256-Hash der Android-ID. Er dient ausschließlich dem Rate-Limiting (max. 50 KI-Erklärungen pro Tag im Free-Tier) und kann nicht auf dein Gerät zurückgeführt werden.</p>
+<h2>Caching</h2>
+<p>Erklärungen werden serverseitig (Cloudflare KV) und lokal (Room-Datenbank) für 7 Tage gespeichert. Der Cache-Schlüssel ist SHA-256(Domain + Paketname). Kein Nutzerkontext wird im Cache gespeichert.</p>
+<h2>Backend</h2>
+<p>Der TRACR-Proxy läuft als Cloudflare Worker. Anfragen werden nicht dauerhaft protokolliert. Der Worker leitet die Anfrage an die Anthropic Claude API weiter, und zwar nur mit dem oben genannten Datenminimum.</p>
+<h2>Opt-out</h2>
+<p>Du kannst den KI-Assistenten jederzeit deaktivieren. Dann zeigt die App nur lokale Blocklisten-Informationen ohne Netzwerkkontakt.</p>
+<h2>Kontakt</h2>
+<p>Fragen zum Datenschutz: <a href="mailto:info@axxent.io">info@axxent.io</a></p>
+</div></body></html>
