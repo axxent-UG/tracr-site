@@ -12,39 +12,76 @@ code{background:#161F3A;padding:1px 5px;border-radius:5px;color:#F1F5FF}
 .back{display:inline-block;margin-bottom:24px}
 </style></head><body><div class="wrap"><a class="back" href="index.html">← Tracr</a>
 <h1>Datenschutzerklärung</h1>
-<p>Stand: 3. Juni 2026. Verantwortlich: axxent UG (haftungsbeschränkt), Stephaniweg 5, 82335 Berg, info@axxent.io.</p>
-<h2>Datenschutz beim KI-Assistenten</h2>
-<p>Wenn du auf eine Domain oder einen Alert tippst, sendet die App folgende Daten an den TRACR Cloudflare Worker:</p>
+<p>Stand: 13. Dezember 2026</p>
+
+<h2>1. Verantwortlicher</h2>
+<p>axxent UG (haftungsbeschränkt), Stephaniweg 5, 82335 Berg, Deutschland. Geschäftsführer: Alexander von Wasielewski. Kontakt: <a href="mailto:info@axxent.io">info@axxent.io</a></p>
+
+<h2>2. Überblick</h2>
+<p>Tracr ist eine App, die anzeigt, welche Tracker, Werbenetzwerke und KI-Dienste deine installierten Apps kontaktieren, und die auf Wunsch solche Verbindungen blockiert. Tracr verkauft keine Daten, zeigt keine Werbung an und nutzt keine Werbe-Tracker.</p>
+
+<h2>3. Welche Daten wo verarbeitet werden</h2>
+
+<h3>3.1 Auf deinem Gerät</h3>
+<p>Die Liste deiner überwachten Apps, Scan-Ergebnisse, Alerts, Einstellungen und der Verlauf der erkannten Verbindungen werden lokal in einer Datenbank auf deinem Gerät gespeichert. Der Blockier-Filter arbeitet ebenfalls lokal. Tracr sieht dabei nur DNS-Anfragen, keine Inhalte deiner Verbindungen.</p>
+
+<h3>3.2 Anmeldung per E-Mail-Link (Firebase Authentication)</h3>
+<p>Wenn du dich per E-Mail-Link anmeldest, verarbeiten wir deine E-Mail-Adresse und die Anmeldedaten über Firebase Authentication (Google Ireland Ltd. bzw. Google LLC). Die Anmeldung ist freiwillig. Verarbeitet werden: E-Mail-Adresse, Zeitpunkt der Anmeldung, technische Kennung des Kontos.</p>
+
+<h3>3.3 Synchronisierung der KI-Domain-Datenbank (Cloud Firestore)</h3>
+<p>Die App lädt eine Datenbank mit bekannten KI-Diensten und Tracker-Domains aus Cloud Firestore (Google). Dabei werden keine personenbezogenen Daten von dir übertragen.</p>
+
+<h3>3.4 Anonyme Nutzungsstatistik (Firebase Analytics)</h3>
+<p>Die App sendet Ereignisse wie „Scan gestartet“, „Scan abgeschlossen“, „VPN gestartet“, „Paywall angezeigt“ oder „App hinzugefügt“ an Firebase Analytics (Google). Die Ereignisse enthalten keine Inhalte deiner Verbindungen. Sie dienen der Verbesserung der App.</p>
+
+<h3>3.5 Push-Benachrichtigungen (Firebase Cloud Messaging)</h3>
+<p>Für Benachrichtigungen erhält die App ein geräteabhängiges Token von Firebase Cloud Messaging. Dieses Token ist eine technische Kennung des Geräts und wird nur für den Versand von Benachrichtigungen verwendet.</p>
+
+<h3>3.6 Google Play Billing (Käufe)</h3>
+<p>Käufe von Premium-Abos werden über Google Play abgewickelt. Google verarbeitet die Zahlungsdaten. Tracr erhält den Status deines Abos und eine Kaufkennung, um die Premium-Funktionen freizuschalten.</p>
+
+<h3>3.7 Datenleck-Check (Have I Been Pwned)</h3>
+<p>Wenn du die Funktion „Datenleck-Check“ nutzt, wird die von dir eingegebene E-Mail-Adresse im Klartext an den Dienst Have I Been Pwned (Troy Hunt, haveibeenpwned.com) übermittelt. Dort wird geprüft, ob die Adresse in bekannten Datenlecks vorkommt. Die Funktion ist freiwillig. Die Anfrage wird nur ausgelöst, wenn du sie startest.</p>
+
+<h3>3.8 KI-Erklärungen (TRACR-Proxy)</h3>
+<p>Wenn du auf eine Domain oder einen Alert tippst, sendet die App folgende Daten an einen Cloudflare Worker, der die Anfrage an die Anthropic Claude API weiterleitet:</p>
 <table>
 <tr><th>Feld</th><th>Beispiel</th><th>Zweck</th></tr>
 <tr><td><code>domain</code></td><td><code>api.example.com</code></td><td>Worum geht es?</td></tr>
 <tr><td><code>packageName</code></td><td><code>com.instagram.android</code></td><td>Welche App hat angefragt?</td></tr>
-<tr><td><code>frequency</code></td><td><code>15</code></td><td>Wie oft in 24h?</td></tr>
+<tr><td><code>frequency</code></td><td><code>15</code></td><td>Wie oft in 24 Stunden?</td></tr>
 <tr><td><code>isFirstContact</code></td><td><code>true</code></td><td>Erste Verbindung dieser App zu dieser Domain?</td></tr>
 <tr><td><code>riskLevel</code></td><td><code>YELLOW</code></td><td>Vorläufige lokale Risikobewertung</td></tr>
 <tr><td><code>isBlocked</code></td><td><code>false</code></td><td>Wurde die Domain blockiert?</td></tr>
 <tr><td><code>blocklistSource</code></td><td><code>"Steven Black"</code></td><td>Quelle der Blockliste (wenn relevant)</td></tr>
 <tr><td><code>heuristicFlags</code></td><td><code>["lookalike_brand"]</code></td><td>Lokale Heuristik-Signale</td></tr>
-<tr><td><code>deviceHash</code></td><td><code>"a3f8b2c1..."</code></td><td>SHA-256-Hash der Android-ID (ersten 8 Bytes)</td></tr>
+<tr><td><code>deviceHash</code></td><td><code>"a3f8b2c1..."</code></td><td>SHA-256-Hash der Android-ID (erste 8 Bytes)</td></tr>
 </table>
-<h2>Was nicht gesendet wird</h2>
+<p>Nicht übertragen werden: IP-Adresse (der Worker sieht sie technisch, speichert sie aber nicht), Name, E-Mail, Inhalte von Netzwerkpaketen, Standortdaten, eine dauerhafte Nutzer-ID sowie Informationen über andere installierte Apps.</p>
+<p>Der <code>deviceHash</code> dient ausschließlich dem Begrenzen der Anzahl an KI-Erklärungen (im Free-Tier 50 pro Tag). Er lässt sich nicht auf dein Gerät zurückführen. Erklärungen werden serverseitig (Cloudflare KV) und lokal für 7 Tage zwischengespeichert. Der Cache-Schlüssel ist SHA-256(Domain + Paketname). Der Worker speichert keine Anfragen dauerhaft.</p>
+<p>Du kannst den KI-Assistenten in den Einstellungen deaktivieren. Dann besteht kein Kontakt zum Proxy; es werden nur lokale Blocklisten-Informationen angezeigt.</p>
+
+<h2>4. Empfänger und Drittlandübermittlung</h2>
 <ul>
-<li>Deine IP-Adresse wird vom Worker nicht gespeichert oder weitergegeben (der Worker sieht sie technisch).</li>
-<li>Name, E-Mail oder Benutzerkonto.</li>
-<li>Inhalte von Netzwerkpaketen. Tracr sieht nur DNS-Anfragen, keine Inhalte.</li>
-<li>Standortdaten.</li>
-<li>Eine persistente Nutzer-ID.</li>
-<li>Welche anderen Apps du installiert hast (nur die anfragende App).</li>
-<li>Verlaufsdaten anderer Domains außer der gerade angefragten.</li>
+<li>Google (Firebase Authentication, Cloud Firestore, Firebase Analytics, Firebase Cloud Messaging, Google Play Billing), Irland/USA. Übermittlung in die USA auf Grundlage des EU-US Data Privacy Framework bzw. der Standardvertragsklauseln.</li>
+<li>Cloudflare (Worker und KV-Speicher für KI-Erklärungen).</li>
+<li>Anthropic (Claude API), ausschließlich mit den Daten aus Abschnitt 3.8.</li>
+<li>Have I Been Pwned (nur bei Nutzung des Datenleck-Checks).</li>
 </ul>
-<h2>Device-Hash</h2>
-<p>Der <code>deviceHash</code> ist ein einseitiger SHA-256-Hash der Android-ID. Er dient ausschließlich dem Rate-Limiting (max. 50 KI-Erklärungen pro Tag im Free-Tier) und kann nicht auf dein Gerät zurückgeführt werden.</p>
-<h2>Caching</h2>
-<p>Erklärungen werden serverseitig (Cloudflare KV) und lokal (Room-Datenbank) für 7 Tage gespeichert. Der Cache-Schlüssel ist SHA-256(Domain + Paketname). Kein Nutzerkontext wird im Cache gespeichert.</p>
-<h2>Backend</h2>
-<p>Der TRACR-Proxy läuft als Cloudflare Worker. Anfragen werden nicht dauerhaft protokolliert. Der Worker leitet die Anfrage an die Anthropic Claude API weiter, und zwar nur mit dem oben genannten Datenminimum.</p>
-<h2>Opt-out</h2>
-<p>Du kannst den KI-Assistenten jederzeit deaktivieren. Dann zeigt die App nur lokale Blocklisten-Informationen ohne Netzwerkkontakt.</p>
-<h2>Kontakt</h2>
-<p>Fragen zum Datenschutz: <a href="mailto:info@axxent.io">info@axxent.io</a></p>
+<p>Wir verkaufen keine Daten und geben sie nicht zu Werbezwecken weiter.</p>
+
+<h2>5. Rechtsgrundlagen</h2>
+<p>Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung der App und ihrer Funktionen, Käufe), lit. a (Datenleck-Check, Anmeldung, falls du zustimmst) und lit. f (Sicherheit und Verbesserung der App, Begrenzung der KI-Anfragen).</p>
+
+<h2>6. Speicherdauer</h2>
+<p>Lokale Daten bleiben auf deinem Gerät, bis du sie in der App löschst oder die App deinstallierst. Zwischengespeicherte KI-Erklärungen werden nach 7 Tagen verworfen. Für Firebase-Daten gelten die Aufbewahrungsfristen von Google. Kontodaten löschen wir auf Anfrage.</p>
+
+<h2>7. Deine Rechte</h2>
+<p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO). Außerdem kannst du deine Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen. Wende dich dazu an <a href="mailto:info@axxent.io">info@axxent.io</a>. Du hast zudem das Recht, dich bei einer Datenschutzaufsichtsbehörde zu beschweren, zum Beispiel beim Bayerischen Landesamt für Datenschutzaufsicht.</p>
+
+<h2>8. Kinder</h2>
+<p>Tracr richtet sich nicht an Kinder unter 16 Jahren.</p>
+
+<h2>9. Änderungen</h2>
+<p>Wir passen diese Erklärung an, wenn sich Funktionen oder Datenflüsse ändern. Die jeweils aktuelle Fassung findest du auf dieser Seite.</p>
 </div></body></html>
